@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cricket Match & Playing 11 Hub</title>
     <link rel="stylesheet" href="style.css">
+    <!-- html2canvas library added to convert HTML elements into images -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
     <header>
@@ -76,6 +78,7 @@
 
         <!-- Right Column: The Display Sheet -->
         <section class="card sheet-card">
+            <!-- This exact area will be captured as your clean image -->
             <div id="screenshot-area" class="team-sheet">
                 <div class="sheet-header">
                     <h2>🏏 MATCH SQUAD SHEET</h2>
@@ -83,14 +86,15 @@
                         <span id="view-opponent"></span> | <span id="view-date"></span>
                     </div>
                 </div>
-                <p class="instruction drag-notice">💡 Click and drag any player row to shuffle the order!</p>
+                <p class="instruction drag-notice" data-html2canvas-ignore="true">💡 Click and drag any player row to shuffle the order!</p>
                 <ol id="playing-11-list" class="draggable-list"></ol>
             </div>
 
             <div class="team-actions">
-                <button class="btn btn-danger" onclick="clearTeam()">Reset Team</button>
+                <button class="btn btn-screenshot" onclick="takeSquadScreenshot()">📸 Take JPEG Screenshot</button>
                 <button class="btn btn-share" onclick="shareTeamText()">📋 Copy Text Summary</button>
                 <button class="btn btn-archive" onclick="archiveMatch()">📦 Save to History</button>
+                <button class="btn btn-danger" onclick="clearTeam()">Reset Team</button>
             </div>
         </section>
     </main>
